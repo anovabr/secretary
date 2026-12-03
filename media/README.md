@@ -1,8 +1,8 @@
 # Posts
 
-One folder per post. The runner publishes one a day as a queue: the first
-entry that has never gone out, in name order, with a waiting reel after every
-two carousels. Only when everything has gone out once does it come back round,
+One folder per post. The runner publishes a carousel and a reel every day,
+each from its own queue: the first entry of that kind that has never gone
+out, in name order, and never a reel on the same topic as the day's carousel. Only when everything has gone out once does it come back round,
 oldest publication first. What went out, and when, is kept in
 `.secretary-published.json` beside this folder (on the VPS, not in git), so
 adding a folder never reshuffles the rest — it simply joins the queue.

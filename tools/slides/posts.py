@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Textos dos carrosséis 55–75 (anova.autismo), renderizados por render.py.
+"""Textos dos carrosséis 55–80 (anova.autismo), renderizados por render.py.
 
 Marcação dentro dos textos:  **negrito**   [[destaque amarelo/colorido]]
 Formatos (docs/formatos.md):  dsm (série DSM-5 na vida real, como o post 39),
@@ -789,6 +789,190 @@ Murray, Lesser & Lawson (2005), Autism.
 {CLOSE}
 
 #monotropismo #hiperfoco #autismoadulto #autismo #TEA""",
+    },
+    # ------------------------------------------------------------------ 76
+    {
+        "n": 76, "slug": "diagnosticos-trocados", "format": "foto", "motif": "labels",
+        "ref": "Lai & Baron-Cohen (2015), Lancet Psychiatry · Au-Yeung et al. (2019), Autism · Lai et al. (2019), Lancet Psychiatry",
+        "cover": {
+            "pre": "Precisamos falar sobre",
+            "hl": "diagnósticos trocados",
+            "sub": "Ansiedade, depressão… **e só anos depois, autismo**.",
+        },
+        "body": [
+            {"kicker": "Uma geração perdida",
+             "text": "Muitos autistas [[só são identificados na vida adulta]], depois de anos com outros nomes para o que sentiam.",
+             "more": "Os autores pedem atenção a ansiedade, depressão, TOC e transtornos de personalidade — e ao risco de erro, sobretudo em mulheres."},
+            {"kicker": "O que eles relatam",
+             "text": "Numa pesquisa com 420 adultos, os autistas [[receberam mais diagnósticos de saúde mental — e concordaram menos com eles]].",
+             "more": "O motivo mais citado: características do autismo confundidas com outras condições."},
+            {"kicker": "Uma coisa não apaga a outra",
+             "text": "Ansiedade e depressão [[também podem vir junto]] com o autismo — e merecem tratamento.",
+             "more": "Numa meta-análise, 20% dos autistas tinham transtorno de ansiedade e 11%, depressão."},
+        ],
+        "cta": {"lead": "Nenhum diagnóstico explicou tudo?", "hl": "Vale fazer um rastreio."},
+        "caption": """Ansiedade, depressão… e só anos depois, autismo.
+
+Muitos autistas só são identificados na vida adulta, depois de anos com outros nomes para o que sentiam. Uma revisão sobre essa “geração perdida” pede atenção especial a ansiedade, depressão, TOC e transtornos de personalidade — e ao risco de erro de diagnóstico, sobretudo em mulheres.
+
+Numa pesquisa com 420 adultos, os participantes autistas receberam mais diagnósticos de saúde mental do que os não autistas, mas concordaram menos com eles. O motivo mais citado foi ter características do autismo confundidas com outras condições.
+
+Uma coisa não apaga a outra: ansiedade e depressão também podem vir junto com o autismo — numa meta-análise, 20% dos autistas tinham transtorno de ansiedade e 11%, depressão — e merecem tratamento próprio.
+
+Lai & Baron-Cohen (2015), Lancet Psychiatry; Au-Yeung et al. (2019), Autism; Lai et al. (2019), Lancet Psychiatry.
+
+{CLOSE}
+
+#autismoadulto #diagnosticotardio #saudemental #autismo #TEA""",
+    },
+    # ------------------------------------------------------------------ 77
+    {
+        "n": 77, "slug": "autismo-ou-tdah", "format": "conheca",
+        "ref": "Lai et al. (2019), Lancet Psychiatry · DSM-5 (APA, 2013) · Kentrou et al. (2019), Autism",
+        "cover": {
+            "lines": [("Autismo", "plain"), ("ou TDAH?", "blue")],
+            "sub": "Às vezes a resposta é: os dois.",
+            "people": ["woman_technologist-medium", "man_raising_hand-medium-light", "person_tipping_hand-medium", "woman_raising_hand-medium-dark"],
+        },
+        "body": [
+            {"kicker": "Juntos", "emoji": "bar_chart",
+             "head": "[[28%]] também têm TDAH",
+             "text": "Juntando dezenas de estudos, cerca de 28% das pessoas autistas também tinham diagnóstico de TDAH.",
+             "ref": "Lai et al. (2019), Lancet Psychiatry"},
+            {"kicker": "Desde 2013", "emoji": "books",
+             "head": "Pode ter [[os dois]]",
+             "text": "Até o DSM-IV, quem tinha autismo não podia receber também o diagnóstico de TDAH. O DSM-5 acabou com essa regra.",
+             "ref": "DSM-5 (APA, 2013)"},
+            {"kicker": "Atraso", "emoji": "calendar",
+             "head": "[[1,8 ano]] a mais de espera",
+             "text": "Crianças diagnosticadas primeiro com TDAH tiveram o autismo reconhecido, em média, 1,8 ano mais tarde. Nas meninas, 2,6 anos.",
+             "ref": "Kentrou et al. (2019), Autism"},
+        ],
+        "cta": {"lead": "Tem TDAH e ainda se sente diferente?", "head": "Faça o rastreio gratuito"},
+        "caption": """Autismo ou TDAH? Às vezes a resposta é: os dois.
+
+Juntando dezenas de estudos, uma meta-análise estimou que cerca de 28% das pessoas autistas também têm diagnóstico de TDAH.
+
+Por muito tempo, isso nem era possível no papel: até o DSM-IV, quem tinha autismo não podia receber também o diagnóstico de TDAH. O DSM-5, de 2013, acabou com essa regra.
+
+E a ordem importa. Num estudo holandês, crianças diagnosticadas primeiro com TDAH tiveram o autismo reconhecido, em média, 1,8 ano mais tarde do que as outras — 2,6 anos no caso das meninas.
+
+Lai et al. (2019), Lancet Psychiatry; DSM-5 (APA, 2013); Kentrou et al. (2019), Autism.
+
+{CLOSE}
+
+#TDAH #autismoetdah #autismoadulto #autismo #TEA""",
+    },
+    # ------------------------------------------------------------------ 78
+    {
+        "n": 78, "slug": "seletividade-e-frescura", "format": "conheca",
+        "ref": "Bandini et al. (2010), J Pediatr · Cermak, Curtin & Bandini (2010), J Am Diet Assoc",
+        "cover": {
+            "lines": [("Seletividade", "plain"), ("é frescura?", "pink")],
+            "sub": "Para muitas crianças autistas, comer passa pelos sentidos.",
+            "people": ["woman_raising_hand-medium-dark", "teacher-medium-dark", "health_worker-medium-light", "man_tipping_hand-medium-dark"],
+        },
+        "body": [
+            {"kicker": "Recusa", "emoji": "magnifying_glass_tilted_left",
+             "head": "[[41,7%]] recusados",
+             "text": "Num estudo, crianças autistas recusaram 41,7% dos alimentos oferecidos. Nas outras crianças, foram 18,9%.",
+             "ref": "Bandini et al. (2010), J Pediatr"},
+            {"kicker": "Cardápio", "emoji": "bar_chart",
+             "head": "Repertório [[menor]]",
+             "text": "Elas também comiam menos alimentos diferentes: 19 contra 22,5. E quanto menor o cardápio, mais nutrientes em falta.",
+             "ref": "Bandini et al. (2010), J Pediatr"},
+            {"kicker": "Por quê", "emoji": "ear",
+             "head": "Os [[sentidos]] pesam",
+             "text": "Uma revisão de 25 anos de pesquisa aponta a sensibilidade sensorial como uma das explicações — e pede acompanhamento de vários profissionais.",
+             "ref": "Cermak, Curtin & Bandini (2010)"},
+        ],
+        "cta": {"lead": "Seu filho come poucas coisas?", "head": "Faça o rastreio gratuito"},
+        "caption": """Seletividade alimentar é frescura? Para muitas crianças autistas, comer passa pelos sentidos.
+
+Num estudo com crianças de 3 a 11 anos, as autistas recusaram 41,7% dos alimentos oferecidos; nas outras crianças, foram 18,9%. Elas também comiam menos alimentos diferentes — 19 contra 22,5 — e quanto menor o cardápio, mais nutrientes ficavam abaixo do recomendado.
+
+Uma revisão de 25 anos de pesquisa aponta a sensibilidade sensorial como uma das explicações possíveis, e recomenda que o cuidado envolva vários profissionais juntos.
+
+Seletividade sozinha não é diagnóstico. Mas não é birra nem falta de limite.
+
+Bandini et al. (2010), Journal of Pediatrics; Cermak, Curtin & Bandini (2010), Journal of the American Dietetic Association.
+
+{CLOSE}
+
+#seletividadealimentar #autismoinfantil #sensorial #autismo #TEA""",
+    },
+    # ------------------------------------------------------------------ 79
+    {
+        "n": 79, "slug": "sempre-me-senti-diferente", "format": "foto", "motif": "masks",
+        "ref": "DSM-5-TR (APA, 2022) · Hull et al. (2017), J Autism Dev Disord · Lai & Baron-Cohen (2015), Lancet Psychiatry",
+        "cover": {
+            "pre": "Precisamos falar sobre",
+            "hl": "sentir-se diferente",
+            "sub": "**Sinais** que muitos adultos autistas **só reconhecem depois**.",
+        },
+        "body": [
+            {"kicker": "Por que demora",
+             "text": "O manual diagnóstico prevê que os sinais [[podem ficar escondidos por estratégias aprendidas]].",
+             "more": "Ou só aparecer de vez quando as exigências sociais passam do que a pessoa dá conta."},
+            {"kicker": "Camuflar cansa",
+             "text": "Em relatos de 92 adultos autistas, camuflar trouxe [[exaustão]] e dúvidas sobre quem eles eram de verdade.",
+             "more": "Copiar os outros, ensaiar o que dizer: funciona por fora e custa por dentro."},
+            {"kicker": "Adulto também",
+             "text": "O diagnóstico na vida adulta [[já é reconhecido como questão clínica importante]].",
+             "more": "Sem quem conte a infância, o caminho é mais difícil — mas existe."},
+        ],
+        "cta": {"lead": "Sempre se sentiu fora do lugar?", "hl": "Vale fazer um rastreio."},
+        "caption": """Sempre se sentiu diferente, sem saber por quê?
+
+O próprio manual diagnóstico prevê que os sinais do autismo podem ficar escondidos por estratégias aprendidas ao longo da vida — ou só aparecer de vez quando as exigências sociais passam do que a pessoa dá conta.
+
+Num estudo com relatos de 92 adultos autistas, camuflar — copiar os outros, ensaiar o que dizer — ajudava a se encaixar, mas trazia exaustão e dúvidas sobre quem eles eram de verdade.
+
+Por isso o diagnóstico na vida adulta já é reconhecido como uma questão clínica importante. Sem alguém que conte como foi a infância, o caminho é mais difícil. Mas existe.
+
+DSM-5-TR (APA, 2022); Hull et al. (2017), Journal of Autism and Developmental Disorders; Lai & Baron-Cohen (2015), Lancet Psychiatry.
+
+{CLOSE}
+
+#autismoadulto #camuflagem #diagnosticotardio #autismo #TEA""",
+    },
+    # ------------------------------------------------------------------ 80
+    {
+        "n": 80, "slug": "o-que-o-teste-mede", "format": "conheca",
+        "ref": "Anunciação, Murray & Marques (2026), Advances in Autism · DSM-5-TR (APA, 2022)",
+        "cover": {
+            "lines": [("O que o teste", "plain"), ("mede?", "blue")],
+            "sub": "E o que ele não mede.",
+            "people": ["woman_technologist-medium", "health_worker-medium-light", "man_raising_hand-medium-light", "woman_tipping_hand-medium-light"],
+        },
+        "body": [
+            {"kicker": "O que mede", "emoji": "magnifying_glass_tilted_left",
+             "head": "[[20 afirmações]], 4 áreas",
+             "text": "Comunicação social, interação social, sensibilidade sensorial e comportamentos repetitivos — cinco afirmações em cada.",
+             "ref": "Anunciação, Murray & Marques (2026), Advances in Autism"},
+            {"kicker": "Como foi testado", "emoji": "bar_chart",
+             "head": "[[700]] participantes",
+             "text": "Criado no Brasil, o questionário mostrou confiabilidade alta. Os autores descrevem os pontos de corte como preliminares.",
+             "ref": "Anunciação, Murray & Marques (2026), Advances in Autism"},
+            {"kicker": "O que não mede", "emoji": "stethoscope",
+             "head": "Não dá [[diagnóstico]]",
+             "text": "O resultado sai em três faixas e indica se vale procurar uma avaliação. O diagnóstico é feito por um profissional.",
+             "ref": "DSM-5-TR (APA, 2022)"},
+        ],
+        "cta": {"lead": "Quer ver o seu resultado?", "head": "Faça o rastreio gratuito"},
+        "caption": """O que o teste mede? E o que ele não mede.
+
+O rastreio de adultos da ANOVA usa o RABESP-A: 20 afirmações em quatro áreas — comunicação social, interação social, sensibilidade sensorial e comportamentos repetitivos —, cinco em cada, respondidas de “discordo fortemente” a “concordo fortemente”.
+
+Ele foi criado no Brasil e testado com 700 participantes, com confiabilidade alta. Os próprios autores descrevem os pontos de corte como preliminares. Para mulheres, há uma versão opcional, o RABESP-F, com traços mais comuns nelas.
+
+O resultado sai em três faixas — não sugestivo, sugestivo e altamente sugestivo — com o detalhe por área. Ele indica se vale procurar uma avaliação. O diagnóstico é feito por um profissional.
+
+Anunciação, Murray & Marques (2026), Advances in Autism; DSM-5-TR (APA, 2022).
+
+{CLOSE}
+
+#rastreio #autismoadulto #testedeautismo #autismo #TEA""",
     },
 ]
 

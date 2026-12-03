@@ -30,7 +30,7 @@ report for a person. Widen it freely; do not narrow it without being asked.
 ## Running
 
 ```bash
-python3 -m unittest discover -s secretary -p "test_*.py" -t .   # 139 tests, no network
+python3 -m unittest discover -s secretary -p "test_*.py" -t .   # 146 tests, no network
 python3 -m secretary.cli whoami                                  # check both tokens
 ./tools/run-secretary.sh --dry-run                               # whole routine, writes nothing
 ```
@@ -78,7 +78,7 @@ from a Claude session; that is fine — cron reads them.
 `runner.py` executes steps in order and makes three promises the tests hold it
 to: a failed step never stops the run, nothing publishes twice in a day, and a
 dry run leaves no trace. `routine.py` assembles the steps, `media.py` picks the
-day's entry (a queue: new before repeated, a reel after every two carousels, logged in `.secretary-published.json`) and the day's story, `report.py` builds the Portuguese report.
+day's entries (since 2026-12-03 one carousel and one reel a day, each its own queue: new before repeated, never the same topic twice in a day, logged in `.secretary-published.json`) and the day's story, `report.py` builds the Portuguese report.
 
 ## Things that cost hours to learn
 
@@ -131,7 +131,7 @@ API cannot add a link sticker — buttons drawn into a story do nothing.
 **Who makes the slides.** Most material arrives from the owner as finished
 folders. Claude checks those (claims, addresses, captions) and never re-renders
 or redesigns them. Since 2026-10-21 the owner has also asked Claude to make new
-posts. Posts 55–75 and their stories, plus nine reels, come from
+posts. Posts 55–80 and their stories, plus a reel for each of 56–80, come from
 `tools/slides/` (render.py, reel.py, posts.py), in the three looks in
 `docs/formatos.md`. The owner's local folder numbering continues from there.
 
@@ -151,9 +151,15 @@ ninety posts a month. Writing at that rate is what turns an account with
 thirty-two citations into a content mill, and the citations are the whole
 reason this one is worth following.
 
-So: publish one a day until a real backlog exists, and treat "two a day" as
-something to earn rather than a default. When asked for more posts, research
+Since 2026-12-03 the owner wants a reel and a carousel every day. Reels reach
+about twice what carousels do (median 19.5 against 10.5 to Nov 19; carousels
+fell to 3 after), so reels come from the same researched carousels via
+`reel.py` rather than from new writing. When asked for more posts, research
 properly and write few — never pad.
+
+**Retired series.** The DSM-5 criteria posts (39, 55, 58, 61, 64, 66, 68) and
+the support levels (40–43) reached 1–13 people each and sit in `arquivo/`,
+out of the queue. Do not write more of either.
 
 **Nothing about other accounts.** With Instagram Login there is no way to
 look up, search for, or follow another account. Business Discovery (the only
@@ -171,7 +177,8 @@ Working: both accounts authenticated, 30 carousels prepared and rendered for
 the owner), two more reels and three stories joined the queue on 2026-10-09;
 reels and stories publish from GitHub. Posts 55–65, their stories and three
 reels (made by Claude, `tools/slides/`) joined on 2026-10-21; posts 66–75,
-their stories and six more reels on 2026-11-06. Nothing published from 3 Nov
+their stories and six more reels on 2026-11-06; posts 76–80, their stories
+and ten reels (69–80) on 2026-12-03. Nothing published from 3 Nov
 until the tokens are reissued; from then the queue holds about 35 days. The owner's archival-children reel waits in
 `entrada/` (original plus a captioned copy) until they confirm where the
 footage comes from.

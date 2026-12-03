@@ -277,6 +277,25 @@ def motif(kind: str) -> str:
                + "".join(f'<line x1="{x}" y1="500" x2="{x - 24}" y2="580" stroke="#F7C700" stroke-width="7" '
                          f'stroke-linecap="round" opacity=".8"/>' for x in (420, 500, 580, 660, 740))
                + '<line x1="60" y1="680" x2="1020" y2="680" stroke="#fff" stroke-width="4" opacity=".4"/>')
+    elif kind == "labels":  # rótulos riscados até chegar ao que faltava (post 76)
+        tags = [("ANSIEDADE", 120, 250), ("DEPRESSÃO", 360, 360), ("TDAH", 170, 470)]
+        art = ""
+        for word, x, y in tags:
+            w = 40 + 34 * len(word)
+            art += (f'<rect x="{x}" y="{y}" width="{w}" height="78" rx="39" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>'
+                    f'<text x="{x + w / 2}" y="{y + 53}" text-anchor="middle" fill="#fff" opacity=".7" font-family="Montserrat" '
+                    f'font-weight="800" font-size="40" letter-spacing="3">{word}</text>'
+                    f'<line x1="{x - 10}" y1="{y + 39}" x2="{x + w + 10}" y2="{y + 39}" stroke="#F7C700" stroke-width="7"/>')
+        art += ('<rect x="560" y="560" width="400" height="96" rx="48" fill="#F7C700"/>'
+                '<text x="760" y="625" text-anchor="middle" fill="#0B1F3A" font-family="Montserrat" font-weight="900" '
+                'font-size="50" letter-spacing="3">AUTISMO</text>')
+    elif kind == "masks":  # um rosto à frente, outro escondido atrás (post 79)
+        art = ('<circle cx="600" cy="420" r="190" fill="#F7C700" opacity=".9"/>'
+               '<circle cx="470" cy="430" r="190" fill="#0B1F3A" stroke="#fff" stroke-width="7"/>'
+               '<circle cx="405" cy="400" r="16" fill="#fff"/><circle cx="535" cy="400" r="16" fill="#fff"/>'
+               '<path d="M395 500 Q470 560 545 500" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>'
+               '<circle cx="700" cy="390" r="14" fill="#0B1F3A"/>'
+               '<line x1="660" y1="500" x2="730" y2="500" stroke="#0B1F3A" stroke-width="8" stroke-linecap="round"/>')
     else:  # pulse — batimento e ondas do corpo
         pts = "0,430 330,430 380,430 410,330 450,560 495,240 535,470 565,430 1080,430"
         art = (''.join(f'<circle cx="540" cy="430" r="{r}" fill="none" stroke="#fff" stroke-width="3" opacity="{o}"/>'

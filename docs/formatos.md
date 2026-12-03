@@ -60,7 +60,9 @@ Based on the reference with TV characters.
 - **Use it for** factual questions with a short answer: "Autismo é genético?",
   "Quantas pessoas são autistas?", "O que é ecolalia?".
 
-## Posts 55–75
+## Posts 55–80
+
+The DSM rows were retired from the queue on 2026-12-03 (see `arquivo/`).
 
 | # | Topic | Format |
 | :--- | :--- | :--- |

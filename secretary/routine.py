@@ -23,7 +23,7 @@ from datetime import date
 from .accounts import load_accounts
 from .channels import dashboard, panels
 from .channels.instagram import Instagram
-from .media import Post, Story, post_for, record_published, story_for
+from .media import CAROUSEL, REEL, Post, Story, post_for, record_published, story_for
 from .replies import needs_a_person, standard_reply
 from .runner import Step, StepContext
 
@@ -119,7 +119,9 @@ def instagram_post(handle: str, post: Post, root: str = "media", today: date | N
                   f'{kind} — "{first_line[:70]}"\npasta: {post.name}',
                   f"media id {media_id}")
 
-    return Step(key=f"post:{handle}", title=f"Instagram · {handle}", run=run)
+    # the reel has its own key, so the day's carousel and reel are each published once
+    key = f"post:{handle}:reel" if post.is_reel else f"post:{handle}"
+    return Step(key=key, title=f"Instagram · {handle}", run=run)
 
 
 def instagram_story(handle: str, story: Story, root: str = "media", today: date | None = None) -> Step:
@@ -242,11 +244,12 @@ def steps_for(routine: dashboard.Routine, ticks: list[str], today: date, root: s
         return [not_understood(routine)]
     if cmd.action == "publish":
         handle = cmd.target
-        post = post_for(handle, today=today, root=root)
-        if post is None:
+        posts = todays_posts(handle, today, root)
+        if not posts:
             return [no_post(handle)]
-        steps = [_ticking(instagram_post(handle, post, root, today), routine.id, ticks, [1])]
-        story = story_for(handle, post, today=today, root=root)
+        parts = [len(posts)]
+        steps = [_ticking(instagram_post(handle, p, root, today), routine.id, ticks, parts) for p in posts]
+        story = story_for(handle, posts[0], today=today, root=root)
         if story is not None:
             steps.append(instagram_story(handle, story, root, today))  # fora do tique: story não segura o post
         return steps
@@ -262,6 +265,14 @@ def steps_for(routine: dashboard.Routine, ticks: list[str], today: date, root: s
     if cmd.action == "mail":
         return [not_built(routine, "A triagem de e-mail")]
     return [not_understood(routine)]
+
+
+def todays_posts(handle: str, today: date | None, root: str) -> list[Post]:
+    """A carousel and a reel every day, each from its own queue; whichever kind exists."""
+    carousel = post_for(handle, today=today, root=root, kind=CAROUSEL)
+    reel = post_for(handle, today=today, root=root, kind=REEL,
+                    avoid=carousel.name if carousel else None)  # never the same topic twice in a day
+    return [p for p in (carousel, reel) if p is not None]
 
 
 def from_board(state: dict, today: date | None = None, root: str = "media") -> list[Step]:
@@ -286,10 +297,9 @@ def builtin_daily(today: date | None = None, root: str = "media") -> list[Step]:
     """The fallback when the board cannot be read: both accounts, post then reply."""
     steps: list[Step] = []
     for handle in ("anova.autismo", "pankeka.app"):
-        post = post_for(handle, today=today, root=root)
-        if post:
-            steps.append(instagram_post(handle, post, root, today))
-        story = story_for(handle, post, today=today, root=root)
+        posts = todays_posts(handle, today, root)
+        steps += [instagram_post(handle, p, root, today) for p in posts]
+        story = story_for(handle, posts[0] if posts else None, today=today, root=root)
         if story is not None:
             steps.append(instagram_story(handle, story, root, today))
         steps.append(instagram_messages(handle))

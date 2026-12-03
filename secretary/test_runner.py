@@ -204,6 +204,37 @@ class TestRoutineEndToEnd(RunnerCase):
         self.assertNotIn("Carrossel", rendered)
         self.assertIn("01-reel-sinais", rendered)
 
+    def test_daily_publishes_a_carousel_and_a_reel(self):
+        from .routine import daily
+        root = self._media("anova.autismo", "01-rotina-visual")
+        (root / "anova.autismo" / "video_sinais.mp4").write_bytes(b"x")
+        steps = daily(today=date(2026, 9, 3), root=str(root))
+        self.assertIn("post:anova.autismo", [s.key for s in steps])
+        self.assertIn("post:anova.autismo:reel", [s.key for s in steps])
+        r = self._runner()
+        for step in steps:
+            r.add(step)
+        rendered = r.run_all().render()
+        self.assertIn("Carrossel, 3 imagens", rendered)
+        self.assertIn("video_sinais", rendered)
+        self.assertEqual(rendered.count("Publicação realizada"), 2)
+
+    def test_the_boards_publish_task_ticks_after_both_posts(self):
+        from .channels.dashboard import Routine
+        from .routine import steps_for
+        root = self._media("anova.autismo", "01-rotina-visual")
+        (root / "anova.autismo" / "video_sinais.mp4").write_bytes(b"x")
+        task = Routine(id="t1", text="🤖 Publicar @anova.autismo", section="ANOVA", project="",
+                       rule="daily", ord=0, due_today=True, done_today=False)
+        ticks: list = []
+        steps = steps_for(task, ticks, date(2026, 9, 3), str(root))
+        self.assertEqual([s.key for s in steps if s.key.startswith("post:")],
+                         ["post:anova.autismo", "post:anova.autismo:reel"])
+        steps[0].run(type("C", (), {"dry_run": True, "feito": lambda *a, **k: None})())
+        self.assertEqual(ticks, [])  # só o carrossel: ainda não
+        steps[1].run(type("C", (), {"dry_run": True, "feito": lambda *a, **k: None})())
+        self.assertEqual(ticks, ["t1"])
+
     def test_no_folders_prepared_still_runs_the_checks(self):
         from .routine import daily
         r = self._runner()
@@ -288,6 +319,33 @@ class TestMediaRotation(unittest.TestCase):
         self.assertEqual(self._on(date(2026, 9, 3)).name, "video_um")
         self._publish("video_um", date(2026, 9, 3))
         self.assertEqual(self._on(date(2026, 9, 4)).name, "03-post")
+
+    def test_each_kind_has_its_own_queue(self):
+        from .media import post_for
+        (self.root / "anova.autismo" / "video_um.mp4").write_bytes(b"x")
+        (self.root / "anova.autismo" / "video_dois.mp4").write_bytes(b"x")
+        day = date(2026, 9, 3)
+        on = lambda k, d=day: post_for("anova.autismo", today=d, root=self.root, kind=k).name
+        self.assertEqual((on("carousel"), on("reel")), ("01-post", "video_dois"))
+        self._publish("01-post", day)
+        self._publish("video_dois", day)
+        self.assertEqual((on("carousel"), on("reel")), ("01-post", "video_dois"))  # mesmo dia, mesmos posts
+        nxt = day + timedelta(days=1)
+        self.assertEqual((on("carousel", nxt), on("reel", nxt)), ("02-post", "video_um"))
+
+    def test_the_days_reel_is_not_the_days_carousel_topic(self):
+        from .media import post_for
+        (self.root / "anova.autismo" / "video_01_post.mp4").write_bytes(b"x")
+        (self.root / "anova.autismo" / "video_zz.mp4").write_bytes(b"x")
+        day = date(2026, 9, 3)
+        pick = lambda: post_for("anova.autismo", today=day, root=self.root, kind="reel", avoid="01-post").name
+        self.assertEqual(pick(), "video_zz")
+        (self.root / "anova.autismo" / "video_zz.mp4").unlink()
+        self.assertEqual(pick(), "video_01_post")  # sem outro reel, sai o mesmo tema
+
+    def test_a_kind_with_nothing_prepared_gives_none(self):
+        from .media import post_for
+        self.assertIsNone(post_for("anova.autismo", today=date(2026, 9, 3), root=self.root, kind="reel"))
 
     def test_the_log_lives_beside_media_not_in_it(self):
         from .media import published_log

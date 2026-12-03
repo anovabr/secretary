@@ -1,8 +1,9 @@
 """Finds the post to publish today.
 
-One post per entry under media/<handle>/, published one a day as a queue:
-the first entry that has never gone out, carousels in name order with a reel
-after every two of them. Only when everything has gone out once does it come
+One post per entry under media/<handle>/, published as a queue: the first
+entry that has never gone out, in name order. Since 2026-12-03 the morning run
+takes one reel and one carousel a day, each from its own queue (`kind`);
+without a kind the old single queue applies, a reel after every two carousels. Only when everything has gone out once does it come
 back round, oldest publication first. What went out, and when, is kept in
 `.secretary-published.json` beside media/ — nothing repeats while something
 new is waiting, and adding a folder never reshuffles the rest.
@@ -246,13 +247,31 @@ def _pick(entries: list[Path], done: dict, today: date) -> Path | None:
     return min(entries, key=lambda e: (done[_entry_name(e)], entries.index(e)))
 
 
+REEL, CAROUSEL = "reel", "carousel"
+
+
 def post_for(handle: str, today: date | None = None, root: Path | str = "media",
              base_url: str = DEFAULT_BASE,
-             video_base_url: str | None = None) -> Post | None:
-    """The post due today, or None if this account has no posts prepared."""
+             video_base_url: str | None = None, kind: str | None = None,
+             avoid: str | None = None) -> Post | None:
+    """The post due today, or None if this account has no posts prepared.
+
+    With `kind` ("reel" or "carousel", which also covers single images) only
+    that kind is considered, each a queue of its own: the morning run asks for
+    one of each, so every day carries a reel and a carousel (2026-12-03).
+    Without it, the single mixed queue with a reel after every two carousels.
+    """
     today = today or date.today()
     done = _load_log(published_log(root)).get(handle, {})
     entries = post_folders(handle, root)
+    if kind is not None:
+        entries = [e for e in entries if _is_reel_entry(e) == (kind == REEL)]
+    if avoid:
+        # not the same topic as the day's other post (a reel made from today's carousel),
+        # unless that is all there is or it already went out today
+        same = [e for e in entries if topic(_entry_name(e)) == topic(avoid)]
+        if len(same) < len(entries) and not any(done.get(_entry_name(e)) == today.isoformat() for e in same):
+            entries = [e for e in entries if e not in same]
     waiting = [e for e in entries if _entry_name(e) not in done]
     reels = [e for e in waiting if _is_reel_entry(e)]
     posts = [e for e in waiting if not _is_reel_entry(e)]
@@ -283,6 +302,14 @@ def story_files(handle: str, root: Path | str = "media") -> list[Path]:
         return []
     return sorted(f for f in account.iterdir()
                   if f.is_file() and f.name.startswith("story-") and f.suffix.lower() in IMAGE_SUFFIXES)
+
+
+def topic(name: str) -> str:
+    """What a post is about, whatever its shape: `post-72-o-que-e-a-ciptea` and
+    `video_o_que_e_a_ciptea` are both `o-que-e-a-ciptea`."""
+    if name.startswith("video_"):
+        name = name[len("video_"):]
+    return _slug(name).replace("_", "-").lower()
 
 
 def _slug(folder_name: str) -> str:
